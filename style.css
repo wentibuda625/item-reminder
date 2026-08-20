@@ -1,0 +1,222 @@
+:root {
+  --bg-top: #0f2027;
+  --bg-mid: #203a43;
+  --bg-bot: #2c5364;
+  --card: rgba(255, 255, 255, 0.94);
+  --text: #1c2733;
+  --muted: #64748b;
+  --accent: #1565c0;
+  --accent-dark: #0d47a1;
+  --warn: #e65100;
+  --rain: #1976d2;
+  --snow: #00897b;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-mid) 55%, var(--bg-bot));
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 14px calc(env(safe-area-inset-bottom) + 20px);
+}
+
+.header {
+  text-align: center;
+  color: #fff;
+  padding: 18px 0 14px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-indent: 6px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.date {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.clock {
+  margin-top: 2px;
+  font-size: 42px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.loading {
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 0;
+  opacity: 0.9;
+}
+
+.hidden { display: none; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.placeholder { color: var(--muted); text-align: center; padding: 24px 0; }
+
+.loc-card { padding-bottom: 14px; }
+
+.loc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.loc-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.loc-cur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+}
+
+.loc-cur-temp {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon { display: inline-flex; color: #f59e0b; }
+
+.icon.rain, .icon.drizzle, .icon.shower, .icon.thunder { color: var(--rain); }
+.icon.snow { color: var(--snow); }
+.icon.cloud, .icon.fog { color: #90a4ae; }
+
+.loc-now {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.window-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  flex: 1;
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.chip-wet { background: #e3f2fd; border-color: #90caf9; }
+
+.chip-hour { font-size: 11px; color: var(--muted); }
+
+.chip-icon { margin: 4px 0; color: #f59e0b; display: inline-flex; }
+.chip-wet .chip-icon { color: var(--rain); }
+
+.chip-temp {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.window-summary {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.window-wet { color: var(--warn); font-weight: 600; }
+
+.reminder h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+}
+
+.reminder-line {
+  padding: 6px 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.reminder-line.greeting { font-weight: 600; }
+
+.reminder-line.item::before {
+  content: "•";
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+.item-name { font-weight: 700; color: #0d47a1; }
+
+.item-reason { color: #455a64; }
+
+.reminder-line.error { color: #c62828; }
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #fff;
+  color: var(--accent-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.btn:active { transform: scale(0.97); }
+
+.updated { color: #fff; font-size: 12px; opacity: 0.85; }
+
+.credit {
+  text-align: center;
+  color: #fff;
+  font-size: 11px;
+  opacity: 0.55;
+  margin-top: 10px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>物品提醒</title>
+  <meta name="theme-color" content="#1565c0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="物品提醒">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="title">物品提醒</div>
+      <div class="date" id="dateText">--</div>
+      <div class="clock" id="clockText">--:--:--</div>
+    </header>
+
+    <div class="loading hidden" id="loading">加载中...</div>
+
+    <section class="locations" id="locations">
+      <div class="card placeholder">正在获取天气数据...</div>
+    </section>
+
+    <section class="reminder card">
+      <h2 id="reminderTitle">携带物品建议</h2>
+      <div id="reminderBody" class="reminder-body">
+        <div class="reminder-line">正在计算...</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="refreshBtn" class="btn">刷新</button>
+      <span class="updated" id="updatedText"></span>
+    </footer>
+    <div class="credit">天气数据来源：Open-Meteo</div>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
